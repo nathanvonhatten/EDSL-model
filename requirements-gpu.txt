@@ -1,0 +1,3 @@
+# Optional: lets long output run on the Apple GPU. Also needs the full weights (scripts/download_model.sh --full).
+-r requirements.txt
+torch==2.15.0

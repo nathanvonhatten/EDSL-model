@@ -1,0 +1,4 @@
+# For retraining and exporting the tagger.
+-r requirements-gpu.txt
+accelerate
+onnx==1.23.2

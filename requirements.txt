@@ -1,0 +1,5 @@
+# Tested on macOS with Python 3.14. Enough to run the guard on the CPU.
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+transformers==5.27.1

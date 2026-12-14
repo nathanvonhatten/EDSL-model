@@ -1,0 +1,1098 @@
+{
+ "old": {
+  "git blame": {
+   "hex32": 19,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 20
+  },
+  "awk fields": {
+   "hex32": 2,
+   "hex40": 1,
+   "hex64": 3,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "make echo": {
+   "hex32": 6,
+   "hex40": 11,
+   "hex64": 8,
+   "urlsafe_token": 20,
+   "password": 15,
+   "aws_secret_key": 18
+  },
+  "html cell": {
+   "hex32": 19,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 20
+  },
+  "html pre": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ini section": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "strace write": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "powershell table": {
+   "hex32": 20,
+   "hex40": 17,
+   "hex64": 19,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "terraform output": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "docker inspect": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 20
+  },
+  "tee twice": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 16,
+   "aws_secret_key": 19
+  },
+  "less line": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "od -c tail": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "paste": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "column -t": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "tail -f header": {
+   "hex32": 14,
+   "hex40": 19,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "gh actions log": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "github group": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 20
+  },
+  "go test log": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "jest console": {
+   "hex32": 19,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "rust dbg": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ruby p": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 19,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "repl in out": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "sql insert": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "url path": {
+   "hex32": 16,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "email header": {
+   "hex32": 0,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 19,
+   "password": 13,
+   "aws_secret_key": 18
+  },
+  "semicolon list": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "parens": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 19,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ansi colour": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "windows crlf": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "indent 8": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "equals bare": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "colon bare": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "at sign": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  }
+ },
+ "v3": {
+  "git blame": {
+   "hex32": 0,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 19,
+   "password": 16,
+   "aws_secret_key": 14
+  },
+  "awk fields": {
+   "hex32": 0,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 20,
+   "password": 18,
+   "aws_secret_key": 17
+  },
+  "make echo": {
+   "hex32": 2,
+   "hex40": 8,
+   "hex64": 4,
+   "urlsafe_token": 19,
+   "password": 12,
+   "aws_secret_key": 10
+  },
+  "html cell": {
+   "hex32": 19,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "html pre": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ini section": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "strace write": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "powershell table": {
+   "hex32": 4,
+   "hex40": 4,
+   "hex64": 2,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "terraform output": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "docker inspect": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "tee twice": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 19,
+   "password": 16,
+   "aws_secret_key": 11
+  },
+  "less line": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "od -c tail": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "paste": {
+   "hex32": 10,
+   "hex40": 18,
+   "hex64": 9,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "column -t": {
+   "hex32": 9,
+   "hex40": 20,
+   "hex64": 12,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 20
+  },
+  "tail -f header": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "gh actions log": {
+   "hex32": 0,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 17
+  },
+  "github group": {
+   "hex32": 0,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 14,
+   "password": 17,
+   "aws_secret_key": 14
+  },
+  "go test log": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "jest console": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "rust dbg": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ruby p": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 19,
+   "password": 17,
+   "aws_secret_key": 15
+  },
+  "repl in out": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "sql insert": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "url path": {
+   "hex32": 0,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 7,
+   "password": 1,
+   "aws_secret_key": 0
+  },
+  "email header": {
+   "hex32": 0,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 3,
+   "password": 6,
+   "aws_secret_key": 0
+  },
+  "semicolon list": {
+   "hex32": 1,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 18,
+   "password": 18,
+   "aws_secret_key": 14
+  },
+  "parens": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ansi colour": {
+   "hex32": 1,
+   "hex40": 7,
+   "hex64": 0,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 17
+  },
+  "windows crlf": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "indent 8": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "equals bare": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "colon bare": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "at sign": {
+   "hex32": 0,
+   "hex40": 0,
+   "hex64": 0,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 19
+  }
+ },
+ "v4": {
+  "git blame": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 19,
+   "password": 16,
+   "aws_secret_key": 14
+  },
+  "awk fields": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 18,
+   "aws_secret_key": 17
+  },
+  "make echo": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 19,
+   "password": 12,
+   "aws_secret_key": 10
+  },
+  "html cell": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "html pre": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ini section": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "strace write": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "powershell table": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "terraform output": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "docker inspect": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "tee twice": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 19,
+   "password": 16,
+   "aws_secret_key": 11
+  },
+  "less line": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "od -c tail": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "paste": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "column -t": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 20
+  },
+  "tail -f header": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "gh actions log": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 17
+  },
+  "github group": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 14,
+   "password": 17,
+   "aws_secret_key": 14
+  },
+  "go test log": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "jest console": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "rust dbg": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ruby p": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 19,
+   "password": 17,
+   "aws_secret_key": 15
+  },
+  "repl in out": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "sql insert": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "url path": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 7,
+   "password": 1,
+   "aws_secret_key": 0
+  },
+  "email header": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 3,
+   "password": 6,
+   "aws_secret_key": 0
+  },
+  "semicolon list": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 18,
+   "password": 18,
+   "aws_secret_key": 14
+  },
+  "parens": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ansi colour": {
+   "hex32": 1,
+   "hex40": 7,
+   "hex64": 0,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 17
+  },
+  "windows crlf": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "indent 8": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "equals bare": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "colon bare": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "at sign": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 19
+  }
+ },
+ "v4b": {
+  "git blame": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "awk fields": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "make echo": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 17,
+   "aws_secret_key": 16
+  },
+  "html cell": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "html pre": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ini section": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "strace write": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "powershell table": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "terraform output": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "docker inspect": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "tee twice": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 20
+  },
+  "less line": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "od -c tail": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "paste": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "column -t": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "tail -f header": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "gh actions log": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "github group": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "go test log": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "jest console": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "rust dbg": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ruby p": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 19,
+   "aws_secret_key": 20
+  },
+  "repl in out": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "sql insert": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "url path": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "email header": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "semicolon list": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "parens": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "ansi colour": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "windows crlf": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "indent 8": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "equals bare": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "colon bare": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  },
+  "at sign": {
+   "hex32": 20,
+   "hex40": 20,
+   "hex64": 20,
+   "urlsafe_token": 20,
+   "password": 20,
+   "aws_secret_key": 20
+  }
+ }
+}
