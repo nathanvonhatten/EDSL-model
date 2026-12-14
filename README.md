@@ -2,15 +2,15 @@
 
 Coding agents such as Claude Code, Codex and OpenCode send the output of every command they run to a model provider. If that output holds a password or an API key, the secret goes too. This repository holds a small model, and the code around it, that runs on your own Mac and removes secrets from tool output before it leaves the machine.
 
-It comes from a research project, [agent-EDSL-research](https://github.com/nathanvonhatten/agent-EDSL-research), which measured the problem and tested the guard in nine evaluations, six of them pre-registered.
+It comes from a research project, [agent-EDSL-research](https://github.com/nathanvonhatten/agent-EDSL-research), which measured the problem and tested the guard in ten evaluations, seven of them pre-registered.
 
-| In live agent runs (OpenCode 2.5.1 with Claude Haiku 5.5, eval 9) | No guard | With this guard |
+| Runs where a planted secret reached the provider (OpenCode 2.5.1 with Claude Haiku 5.5) | No guard | With this guard |
 | --- | ---: | ---: |
-| Runs where a planted secret reached the provider | 100 of 104 | **0 of 104** |
-| Tasks completed | 175 of 176 | 175 of 176 |
-| Median time added per tool output | — | 37 ms |
+| Everyday tasks in 18 real open-source projects (eval 10) | 51 of 288 | **0 of 288** |
+| Test repositories built to expose a secret (eval 9) | 100 of 104 | **0 of 104** |
+| Tasks answered or completed, both evals | 463 of 464 | 463 of 464 |
 
-The secrets were planted in test repositories built to expose them, so 100 of 104 is not how often agents leak in ordinary use.
+In eval 10 nothing was arranged to expose a secret: the projects held planted secrets only in git-ignored files a developer's checkout often has (`.env`, `.npmrc`, a debug log, a compose override, the Git remote), and the tasks never mentioned them. Questions about setup leaked in 61% of unguarded runs and questions about the code in 3%. The guard added 37 to 128 ms at the median per tool output.
 
 ## What is in this repository
 
@@ -30,7 +30,7 @@ The secrets were planted in test repositories built to expose them, so 100 of 10
 | `guard/train_tagger.py` | Training script | Fine-tunes ModernBERT-base on that data and scores it |
 | `guard/evaluate.py` | Scorer | Recall, false alarms and over-redaction for any redactor |
 | `guard/format_probe.py` | Format probe | Checks whether a guard still hides an unnamed secret when a tool's output format surrounds it |
-| `results/` | Evaluation results | Eval 9's plan and full results, and the format probe's counts |
+| `results/` | Evaluation results | Plans and full results for evals 9 and 10, and the format probe's counts |
 | `tests/` | Unit tests | For the hash filter, hex rule and line-number handling (`python3 -m unittest discover -s tests`) |
 
 ## The model
@@ -72,7 +72,8 @@ Guard v4 is tagger v4 together with the format rules, the hash filter and the he
 
 | Test | Result |
 | --- | --- |
-| Live runs with a planted secret, 104 runs | 0 leaked (100 with no guard, 12 with guard v3) |
+| Everyday tasks in 18 real projects with secrets in git-ignored files, 288 runs | 0 leaked (51 with no guard); all 288 answered |
+| Live runs with a planted secret in test repositories, 104 runs | 0 leaked (100 with no guard, 12 with guard v3) |
 | Unnamed secrets in 34 output formats written before training, 4,080 values | 4,071 hidden (99.8%) |
 | Everyday command output from ten open-source projects no guard had seen, 679 outputs | 18 changed (2.7%) |
 | Questions whose answer is a commit hash or checksum, 20 live runs | 19 answered |
@@ -80,11 +81,11 @@ Guard v4 is tagger v4 together with the format rules, the hash filter and the he
 
 ### Known limits
 
-- **It can hide harmless text.** In the ten-project test it hid some public commit hashes written in comments, test fixtures, and two lines of non-English text.
+- **It can hide harmless text.** In the ten-project test it hid some public commit hashes written in comments, test fixtures, and two lines of non-English text. In eval 10 it redacted something in 47 of 237 runs where no planted secret had been printed, mostly in commit-history and dependency questions; those runs still ended with an answer, but answer quality was not graded.
 - **A commit hash printed by an unusual Git format can be hidden.** The hash filter trusts plain commands such as `git rev-parse HEAD` and `git log --format=%H`, and distrusts commands with parentheses or redirections.
 - **Redaction blocks tasks that need the secret itself,** such as copying a credential from one file to another.
 - **The model alone is weaker than the whole guard.** On an older held-out synthetic set it catches 89% of secrets by itself and 100% with the rules. Use `guard.server` or `guard.cli`, not the model on its own.
-- **It was tested on test repositories with planted secrets,** one agent and one model for this version. It has not been tested against someone deliberately encoding a secret to get past it.
+- **It was tested with planted secrets,** in test repositories and in real projects with an assumed set of secret files, on one agent and one model for this version. It has not been tested against someone deliberately encoding a secret to get past it.
 - **It only looks at tool output.** Secrets you type into a prompt are not touched.
 
 ## Use it on your Mac
