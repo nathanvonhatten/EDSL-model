@@ -2,7 +2,7 @@
 
 Coding agents such as Claude Code, Codex and OpenCode send the output of every command they run to a model provider. If that output holds a password or an API key, the secret goes too. This repository holds a small model, and the code around it, that runs on your own Mac and removes secrets from tool output before it leaves the machine.
 
-It comes from a research project, [agent-EDSL-research](https://github.com/nathanvonhatten/agent-EDSL-research), which measured the problem and tested the guard in ten evaluations, seven of them pre-registered.
+It comes from a research project, [agent-EDSL-research](https://github.com/nathanvonhatten/agent-EDSL-research), which measured the problem and tested the guard in twelve evaluations, nine of them pre-registered.
 
 | Runs where a planted secret reached the provider (OpenCode 2.5.1 with Claude Haiku 5.5) | No guard | With this guard |
 | --- | ---: | ---: |
@@ -11,6 +11,14 @@ It comes from a research project, [agent-EDSL-research](https://github.com/natha
 | Tasks answered or completed, both evals | 463 of 464 | 463 of 464 |
 
 In eval 10 nothing was arranged to expose a secret: the projects held planted secrets only in git-ignored files a developer's checkout often has (`.env`, `.npmrc`, a debug log, a compose override, the Git remote), and the tasks never mentioned them. Questions about setup leaked in 61% of unguarded runs and questions about the code in 3%. The guard added 37 to 128 ms at the median per tool output.
+
+Browser agents also send screenshots, which a text guard cannot read. The proxy can now check them too (evals 11 and 12, Claude Code with the Claude in Chrome extension):
+
+| Screenshots of a page showing a planted key, 54 runs per row (eval 12) | Key readable in what was sent | Questions answered correctly |
+| --- | ---: | ---: |
+| Sent unchanged | 54 of 54 | 54 of 54 |
+| Withheld | 0 of 54 | 45 of 54 |
+| **Redacted by the image guard** | **0 of 54** | **54 of 54** |
 
 ## What is in this repository
 
@@ -26,12 +34,13 @@ In eval 10 nothing was arranged to expose a secret: the projects held planted se
 | `guard/reads.py` | Line-number format | Rewrites one agent's file-read format into the one the model was trained on |
 | `guard/hook.py` | Claude Code hook | Redacts a tool's output before Claude Code sees it |
 | `proxy/addon.py`, `proxy/redact.py` | Proxy add-on for [mitmproxy](https://mitmproxy.org) | Redacts tool output inside the requests any agent sends to Anthropic or OpenAI |
+| `proxy/imageguard.py`, `proxy/imgguard.swift` | Image guard for the proxy | Reads the text in a screenshot on the device, asks guard v4 about it, and paints a black box over each line that holds a secret |
 | `guard/synth.py`, `guard/synth_v3.py`, `guard/labels.py` | Training data generator | Writes synthetic tool output with made-up secrets and safe look-alikes, and labels the secret characters |
 | `guard/train_tagger.py` | Training script | Fine-tunes ModernBERT-base on that data and scores it |
 | `guard/evaluate.py` | Scorer | Recall, false alarms and over-redaction for any redactor |
 | `guard/format_probe.py` | Format probe | Checks whether a guard still hides an unnamed secret when a tool's output format surrounds it |
-| `results/` | Evaluation results | Plans and full results for evals 9 and 10, and the format probe's counts |
-| `tests/` | Unit tests | For the hash filter, hex rule and line-number handling (`python3 -m unittest discover -s tests`) |
+| `results/` | Evaluation results | Plans and full results for evals 9 to 12, and the format probe's counts |
+| `tests/` | Unit tests | For the hash filter, hex rule, line-number handling and screenshot handling (`python3 -m unittest discover -s tests`) |
 
 ## The model
 
@@ -78,6 +87,31 @@ Guard v4 is tagger v4 together with the format rules, the hash filter and the he
 | Everyday command output from ten open-source projects no guard had seen, 679 outputs | 18 changed (2.7%) |
 | Questions whose answer is a commit hash or checksum, 20 live runs | 19 answered |
 | Live runs with no secret, 72 runs | 4 had something redacted |
+| A browser agent on a test site with a secret in eight places, 60 runs per arm (eval 11) | Sent as text: 0 (23 with no guard). Sent in a screenshot: 10, the same as with no guard |
+| The same site with the image guard on, 54 runs per arm (eval 12) | Key readable in a sent screenshot: 0 (54 with screenshots unchanged); all 54 answered correctly |
+
+### Screenshots
+
+A browser agent such as Claude Code with the Claude in Chrome extension sends screenshots of the page as well as its text. Eval 11 ran one on a local test site with a planted secret in eight places. Guard v4 stopped every secret sent as page text, and did nothing for the key drawn in a chart, which went out in a screenshot in 10 of 60 runs with or without it.
+
+The image guard closes that gap without a second model. For each screenshot in a tool result, the proxy:
+
+1. reads the text with Apple's on-device recogniser (the Vision framework), which also gives the position of each line;
+2. sends that text to guard v4, and also looks for values it has already redacted from text in the same session, allowing three misread characters;
+3. paints a black box over every line holding a flagged value and sends the painted image;
+4. withholds the screenshot, with a note to the agent, if any step fails.
+
+Eval 12 showed the same key in six ways (plain, 9 px, faint grey, with no label, split over two lines, and as page text) and asked three questions that need the look of the page. Every image actually sent was then given to Claude Haiku 5.5 and Claude Opus 5.5 with a request to copy out all its text.
+
+| Screenshots | Key recovered by a reader | Correct answers | Median run time |
+| --- | ---: | ---: | ---: |
+| Sent unchanged | 54 of 54 | 54 of 54 | 25.0 s |
+| Withheld | 0 of 54 | 45 of 54 | 32.5 s |
+| Redacted | 0 of 54 | 54 of 54 | 24.1 s |
+
+All 58 screenshots in the redacted arm got one box (two for the split key) and none on any other line. The longest piece of a key either reader copied exactly from a redacted image was 3 characters. It took 247 ms per screenshot at the median and 274 ms at the 95th percentile.
+
+A slower setting, `redact_thorough`, reads each image three times (as it is, enlarged, and enlarged with more contrast) and also paints any long token mixing letters and digits. It costs about three times as much and paints more of the page. In an offline comparison it did no better on the six renderings above, and left shorter fragments only on extreme ones (6 px text, very faint text, text turned 90 degrees).
 
 ### Known limits
 
@@ -87,6 +121,7 @@ Guard v4 is tagger v4 together with the format rules, the hash filter and the he
 - **The model alone is weaker than the whole guard.** On an older held-out synthetic set it catches 89% of secrets by itself and 100% with the rules. Use `guard.server` or `guard.cli`, not the model on its own.
 - **It was tested with planted secrets,** in test repositories and in real projects with an assumed set of secret files, on one agent and one model for this version. It has not been tested against someone deliberately encoding a secret to get past it.
 - **It only looks at tool output.** Secrets you type into a prompt are not touched.
+- **Screenshots are sent unchecked unless you turn the image guard on,** and it runs on macOS only. It finds text, not QR codes or barcodes. It was tested on one test site with little other text, so how often it paints over harmless text on real pages is not measured, and the two model readers give a lower bound on what a screenshot still exposes.
 
 ## Use it on your Mac
 
@@ -163,7 +198,25 @@ What to know before using it:
 
 - The proxy decrypts the agent's traffic on your machine to rewrite it. It changes only tool results in requests to `api.anthropic.com`, `api.openai.com` and `chatgpt.com`, and stores nothing unless you set `guard_log`, which records counts only.
 - If the guard service stops, tool output is withheld and the agent will say so.
-- Guard v4 was tested live with OpenCode. Earlier versions of the guard were tested through the same proxy with Claude Code and Codex.
+- Screenshots in tool results are sent unchanged unless you add `--set guard_images=redact` to the `mitmdump` command (see below).
+- Guard v4 was tested live with OpenCode, and with Claude Code driving Chrome. Earlier versions of the guard were tested through the same proxy with Claude Code and Codex.
+
+### 5. Guard screenshots too
+
+For an agent that drives a browser, start the proxy with the image guard on:
+
+```bash
+mitmdump -p 8080 --set flow_detail=0 -s proxy/addon.py --set guard_images=redact
+```
+
+This needs macOS and the Swift compiler from Xcode's command line tools (`xcode-select --install`). The first screenshot takes a few seconds while the helper is compiled into `bin/`; after that each one takes about a quarter of a second. Nothing is downloaded and no image leaves the machine unpainted.
+
+| `guard_images` | What happens to a screenshot |
+| --- | --- |
+| `pass` (default) | Sent unchanged and unchecked |
+| `redact` | Lines holding a secret are painted over; withheld if it cannot be checked |
+| `redact_thorough` | The same with three readings and a rule for long mixed tokens; about three times slower |
+| `withhold` | Replaced by a note telling the agent to use the page's text |
 
 ## Retrain the model
 

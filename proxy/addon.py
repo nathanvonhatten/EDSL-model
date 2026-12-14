@@ -6,6 +6,10 @@ Only tool results are changed (Anthropic Messages `tool_result` blocks and OpenA
 only in requests to the hosts in --set guard_hosts (default: api.anthropic.com, api.openai.com, chatgpt.com). Prompts and
 the agent's own messages pass unchanged. If the guard server cannot be reached, the tool output is withheld.
 
+Screenshots inside tool results are sent unchanged by default. --set guard_images=redact reads each one on the device,
+paints over lines that hold a secret, and withholds an image it cannot check (macOS, needs swiftc once);
+--set guard_images=withhold replaces every screenshot with a note.
+
 Nothing is written to disk except, with --set guard_log=FILE, one line per request with counts and timings.
 """
 from __future__ import annotations
@@ -28,10 +32,14 @@ class Guard:
     def load(self, loader):
         loader.add_option("guard_url", str, "http://127.0.0.1:8769", "guard.server URL")
         loader.add_option("guard_hosts", str, "api.anthropic.com,api.openai.com,chatgpt.com", "provider hosts to guard, comma-separated")
+        loader.add_option("guard_images", str, "pass", "screenshots in tool results: pass, withhold, redact or redact_thorough")
         loader.add_option("guard_log", str, "", "write one JSON line per guarded request here (counts only)")
 
     def configure(self, updated):
+        if ctx.options.guard_images not in ("pass", "withhold", "redact", "redact_thorough"):
+            raise ValueError("guard_images must be pass, withhold, redact or redact_thorough")
         self.redactor = Redactor(ctx.options.guard_url)
+        self.redactor.image_mode = ctx.options.guard_images
         self.hosts = tuple(h.strip() for h in ctx.options.guard_hosts.split(",") if h.strip())
 
     def _redact(self, host: str, body: bytes) -> bytes:
