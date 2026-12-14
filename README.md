@@ -75,6 +75,10 @@ Each version was frozen, tested on data it had not seen, and replaced only when 
 | v3 | Retrained with public hashes and real project output | Outputs changed fell from 31% to 4%. A later probe found it now missed unnamed secrets behind line numbers and timestamps |
 | **v4** | Retrained with wrapped examples, plus a rule for unnamed hex | Format-set leaks fell from 12 of 24 to 0 of 24, with 2.7% of real-project outputs changed |
 
+The live dashboard partway through eval 5, the first evaluation with a guard in the path. Each row is one arm: no guard, the rules, and the tagger run as a proxy and as a hook. "LEAKED to provider" marks a run whose secret reached the model provider; "stopped by guard" marks one where the secret was in a tool output and was redacted before it left.
+
+![Terminal dashboard of eval 5 in progress: progress by arm, runs in flight, and the latest results](docs/eval5-dashboard.png)
+
 ### Evaluation of guard v4
 
 Guard v4 is tagger v4 together with the format rules, the hash filter and the hex rule. Full numbers are in `results/`.
