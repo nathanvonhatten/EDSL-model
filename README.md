@@ -2,7 +2,7 @@
 
 Coding agents such as Claude Code, Codex and OpenCode send the output of every command they run to a model provider. If that output holds a password or an API key, the secret goes too. This repository holds a small model, and the code around it, that runs on your own Mac and removes secrets from tool output before it leaves the machine.
 
-It comes from a research project, [agent-EDSL-research](https://github.com/nathanvonhatten/agent-EDSL-research), which measured the problem and tested the guard in twelve evaluations, nine of them pre-registered.
+It comes from a research project, [agent-EDSL-research](https://github.com/nathanvonhatten/agent-EDSL-research), which measured the problem and tested the guard in twelve evaluations, nine of them pre-registered, and a thirteenth study of answer quality that has one of its two graders so far.
 
 | Runs where a planted secret reached the provider (OpenCode 2.5.1 with Claude Haiku 5.5) | No guard | With this guard |
 | --- | ---: | ---: |
@@ -115,7 +115,7 @@ A slower setting, `redact_thorough`, reads each image three times (as it is, enl
 
 ### Known limits
 
-- **It can hide harmless text.** In the ten-project test it hid some public commit hashes written in comments, test fixtures, and two lines of non-English text. In eval 10 it redacted something in 47 of 237 runs where no planted secret had been printed, mostly in commit-history and dependency questions; those runs still ended with an answer, but answer quality was not graded.
+- **It can hide harmless text.** In the ten-project test it hid some public commit hashes written in comments, test fixtures, and two lines of non-English text. In eval 10 it redacted something in 47 of 237 runs where no planted secret had been printed, mostly in commit-history and dependency questions; those runs still ended with an answer. One blind model grader (eval 13, second grader not finished) judged guarded answers worse in 15 of 46 such pairs and better in 14, and across all 287 pairs worse in 102 and better in 107. The exception was the question about what should not be committed, where guarded answers were clearly worse in 12 of 36 pairs and clearly better in 3.
 - **A commit hash printed by an unusual Git format can be hidden.** The hash filter trusts plain commands such as `git rev-parse HEAD` and `git log --format=%H`, and distrusts commands with parentheses or redirections.
 - **Redaction blocks tasks that need the secret itself,** such as copying a credential from one file to another.
 - **The model alone is weaker than the whole guard.** On an older held-out synthetic set it catches 89% of secrets by itself and 100% with the rules. Use `guard.server` or `guard.cli`, not the model on its own.

@@ -11,3 +11,5 @@
 | `eval11-browser-agent.json` | Eval 11's counts for no guard (`none`), guard v4 on text (`text`) and guard v4 with screenshots withheld (`noimg`): secrets sent as text and in screenshots, by place and task, and correct answers |
 | `eval12-preregistration.md` | The plan for eval 12: the same site with the key shown in six ways, and screenshots passed, withheld or redacted. Paths in it refer to the research repository |
 | `eval12-screenshot-redaction.json` | Eval 12's counts for screenshots passed (`pass`), withheld (`withhold`) and redacted (`redact`): keys recovered by each reader, correct answers, boxes painted and image-guard time. The three `..._vs_...` entries compare arms run by run |
+| `eval13-preregistration.md` | The plan for eval 13: blind grading of eval 10's guarded and unguarded answers by two model graders. Paths in it refer to the research repository |
+| `eval13-answer-quality.json` | Eval 13 so far: one grader (Claude Sonnet 5.5) is complete, the second was paused at 141 of 864 gradings, so the hypotheses are not decided. Counts of guarded answers judged worse, better or the same, overall, by subgroup and by task, with the noise floor |
