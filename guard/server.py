@@ -27,6 +27,8 @@ MODEL = Path(__file__).resolve().parent.parent / "models" / "tagger-v4"
 
 def load_guard(model: Path = MODEL, threshold: float = THRESHOLD, gpu: bool | None = None, say=print):
     """Guard v4: text, command -> spans. gpu=None uses the Apple GPU for long text if PyTorch and the full model are there."""
+    import os
+    os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")  # no "PyTorch was not found" note on CPU-only installs
     from transformers import AutoTokenizer
 
     from guard.baselines import formats, merge
