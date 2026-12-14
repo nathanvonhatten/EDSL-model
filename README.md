@@ -184,6 +184,10 @@ What to know before using it:
 
 The published model also saw pieces of real project output (`--real`), which are not included here, so a model trained from these commands will differ somewhat. The scores printed at the end cover the synthetic sets only; the labelled outputs from real agent runs are not published either. `guard.tagger.export_onnx` writes the 8-bit version.
 
+## License
+
+Code and model weights are released under the [Apache License 2.0](LICENSE). The model is fine-tuned from [ModernBERT-base](https://huggingface.co/answerdotai/ModernBERT-base), which uses the same license; see [NOTICE](NOTICE).
+
 ## More
 
 The measurements behind this guard, the pre-registrations and the capture tool are in [agent-EDSL-research](https://github.com/nathanvonhatten/agent-EDSL-research).
