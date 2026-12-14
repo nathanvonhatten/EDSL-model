@@ -183,7 +183,7 @@ The hook is the simplest setup but not the strongest. In Claude Code 2.1.332, th
 This places the guard between the agent and its provider, which is how the evaluations ran. It needs [mitmproxy](https://mitmproxy.org) (`brew install mitmproxy`). With the service running:
 
 ```bash
-mitmdump -p 8080 --set flow_detail=0 -s proxy/addon.py
+mitmdump --listen-host 127.0.0.1 -p 8080 --set flow_detail=0 -s proxy/addon.py
 ```
 
 Then start the agent in another terminal with the proxy and mitmproxy's certificate:
@@ -206,7 +206,7 @@ What to know before using it:
 For an agent that drives a browser, start the proxy with the image guard on:
 
 ```bash
-mitmdump -p 8080 --set flow_detail=0 -s proxy/addon.py --set guard_images=redact
+mitmdump --listen-host 127.0.0.1 -p 8080 --set flow_detail=0 -s proxy/addon.py --set guard_images=redact
 ```
 
 This needs macOS and the Swift compiler from Xcode's command line tools (`xcode-select --install`). The first screenshot takes a few seconds while the helper is compiled into `bin/`; after that each one takes about a quarter of a second. Nothing is downloaded and no image leaves the machine unpainted.
